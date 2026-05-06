@@ -1,7 +1,7 @@
 {
-  "name": "superpowers",
+  "name": "opencode-superpowers-adapter",
   "version": "1.0.0",
-  "description": "Kickstart every OpenCode session with full superpowers context via system prompt injection",
+  "description": "Adapter: bridge the Claude Code superpowers skill ecosystem to OpenCode — injects tool mappings and skill bootstrap via system prompt transform",
   "main": "src/index.js",
   "exports": {
     ".": {
@@ -11,6 +11,6 @@
   "peerDependencies": {
     "@opencode-ai/plugin": ">=1.0.0"
   },
-  "keywords": ["opencode", "plugin", "superpowers", "skills", "context"],
+  "keywords": ["opencode", "plugin", "superpowers", "adapter", "bridge", "skills"],
   "license": "MIT"
 }

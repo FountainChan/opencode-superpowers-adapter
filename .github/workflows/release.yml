@@ -17,7 +17,7 @@ jobs:
       - name: Build package tarball
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
-          PKG_DIR="superpowers"
+          PKG_DIR="opencode-superpowers-adapter"
           mkdir -p "/tmp/${PKG_DIR}/src"
           cp src/index.js "/tmp/${PKG_DIR}/src/"
           cp package.json "/tmp/${PKG_DIR}/"
@@ -30,7 +30,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
-          PKG_DIR="superpowers"
+          PKG_DIR="opencode-superpowers-adapter"
           gh release create "$GITHUB_REF_NAME" \
             "${PKG_DIR}-${VERSION}.tar.gz" \
             --repo "${{ github.repository }}" \
