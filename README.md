@@ -12,21 +12,21 @@ Adapter that bridges the Claude Code superpowers skill ecosystem to OpenCode. In
 # Download tarball from GitHub Releases
 # Extract to OpenCode npm cache
 mkdir -p ~/.cache/opencode/node_modules
-tar xzf opencode-superpowers-adapter-1.0.0.tar.gz -C ~/.cache/opencode/node_modules/
+tar xzf superpowers-adapter-1.0.0.tar.gz -C ~/.cache/opencode/node_modules/
 ```
 
 Add to `opencode.json`:
 
 ```json
 {
-  "plugin": ["opencode-superpowers-adapter"]
+  "plugin": ["superpowers-adapter"]
 }
 ```
 
 ### Option 2: Global plugins directory
 
 ```bash
-cp src/index.js ~/.config/opencode/plugins/opencode-superpowers-adapter.js
+cp src/index.js ~/.config/opencode/plugins/superpowers-adapter.js
 ```
 
 ## 🔄 Auto Release

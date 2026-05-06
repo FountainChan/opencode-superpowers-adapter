@@ -1,5 +1,5 @@
 {
-  "name": "opencode-superpowers-adapter",
+  "name": "superpowers-adapter",
   "version": "1.0.0",
   "description": "Adapter: bridge the Claude Code superpowers skill ecosystem to OpenCode — injects tool mappings and skill bootstrap via system prompt transform",
   "main": "src/index.js",
