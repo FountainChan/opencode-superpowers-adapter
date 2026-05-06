@@ -1,0 +1,16 @@
+{
+  "name": "superpowers",
+  "version": "1.0.0",
+  "description": "Kickstart every OpenCode session with full superpowers context via system prompt injection",
+  "main": "src/index.js",
+  "exports": {
+    ".": {
+      "import": "./src/index.js"
+    }
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": ">=1.0.0"
+  },
+  "keywords": ["opencode", "plugin", "superpowers", "skills", "context"],
+  "license": "MIT"
+}

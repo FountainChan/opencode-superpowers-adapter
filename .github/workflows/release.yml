@@ -1,0 +1,38 @@
+name: Package Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build package tarball
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          PKG_DIR="superpowers"
+          mkdir -p "/tmp/${PKG_DIR}/src"
+          cp src/index.js "/tmp/${PKG_DIR}/src/"
+          cp package.json "/tmp/${PKG_DIR}/"
+          cp README.md "/tmp/${PKG_DIR}/"
+          cp LICENSE "/tmp/${PKG_DIR}/" 2>/dev/null || true
+          tar czf "${PKG_DIR}-${VERSION}.tar.gz" -C /tmp "${PKG_DIR}"
+
+      - name: Create release and upload asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          PKG_DIR="superpowers"
+          gh release create "$GITHUB_REF_NAME" \
+            "${PKG_DIR}-${VERSION}.tar.gz" \
+            --repo "${{ github.repository }}" \
+            --title "v${VERSION}" \
+            --generate-notes
