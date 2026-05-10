@@ -1,38 +1,29 @@
-# ⚡ opencode-superpowers-adapter
+# ⚠️ Deprecated — This repository has been merged
 
-Adapter that bridges the Claude Code superpowers skill ecosystem to OpenCode. Injects tool mappings and `using-superpowers` skill bootstrap into every conversation via `experimental.chat.system.transform`.
+This adapter has been merged into **[opencode-cc-adapter](https://github.com/FountainChan/opencode-cc-adapter)**, a unified plugin that combines:
 
-> **Not a standalone superpowers plugin.** This is a compatibility layer for running Claude Code skills (like `/ce:brainstorm`, `/ce:plan`, `/ce:work`) in OpenCode.
+- 🔗 `opencode-cc-commands-adapter` — `.claude/commands/` bridge
+- ⚡ `opencode-superpowers-adapter` (this repo) — Superpowers skill bootstrap
 
-## 📦 Installation
-
-### Option 1: Manual cache install (recommended)
+## Migration
 
 ```bash
-# Download tarball from GitHub Releases
-# Extract to OpenCode npm cache
-mkdir -p ~/.cache/opencode/node_modules
-tar xzf superpowers-adapter-1.0.0.tar.gz -C ~/.cache/opencode/node_modules/
+cd ~/.config/opencode
+
+# Remove old plugin references
+npm uninstall cc-commands-adapter superpowers-adapter
+
+# Install the unified plugin (local path or GitHub)
+npm install /path/to/opencode-cc-adapter
+# or: npm install FountainChan/opencode-cc-adapter
 ```
 
-Add to `opencode.json`:
+Update `opencode.json`:
 
 ```json
 {
-  "plugin": ["superpowers-adapter"]
+  "plugin": ["cc-adapter"]
 }
 ```
 
-### Option 2: Global plugins directory
-
-```bash
-cp src/index.js ~/.config/opencode/plugins/superpowers-adapter.js
-```
-
-## 🔄 Auto Release
-
-Push a `v*` tag to trigger automatic packaging:
-
-```bash
-git tag v1.0.0 && git push --tags
-```
+👉 **New repo: [FountainChan/opencode-cc-adapter](https://github.com/FountainChan/opencode-cc-adapter)**
